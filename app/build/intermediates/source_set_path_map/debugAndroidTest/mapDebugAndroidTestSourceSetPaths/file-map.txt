@@ -1,0 +1,4 @@
+com.ktt.tracker.test.app-androidTest-0 D:\KT_TaskAndroid\KTTracker\KTTracker\app\build\generated\res\resValues\androidTest\debug
+com.ktt.tracker.test.app-mergeDebugAndroidTestResources-1 D:\KT_TaskAndroid\KTTracker\KTTracker\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.ktt.tracker.test.app-mergeDebugAndroidTestResources-2 D:\KT_TaskAndroid\KTTracker\KTTracker\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.ktt.tracker.test.app-debugAndroidTest-3 D:\KT_TaskAndroid\KTTracker\KTTracker\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources

@@ -1,0 +1,4 @@
+#Thu Dec 10 21:18:25 IST 2026
+base.0=D\:\\KT_TaskAndroid\\KTTracker\\KTTracker\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
+path.0=0/classes.dex
+renamed.0=classes.dex

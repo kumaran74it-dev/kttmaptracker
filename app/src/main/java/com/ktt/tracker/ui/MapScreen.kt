@@ -39,7 +39,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun MapScreen(vm: MainViewModel, selectedId: String?, onBack: () -> Unit) {
     val locs by vm.locations.collectAsState()
-    val pts = remember(locs) { locs.sortedBy { it.time } }          // oldest -> newest
+    val pts = remember(locs) { locs.sortedBy { it.time } }
     val camera = rememberCameraPositionState { position = CameraPosition.fromLatLngZoom(LatLng(13.0827, 80.2707), 11f) }
     val markerStates = remember(pts) { pts.associate { it.id to MarkerState(it.latLng) } }
     var selected by remember(pts) { mutableStateOf(pts.find { it.id == selectedId }) }
@@ -50,7 +50,7 @@ fun MapScreen(vm: MainViewModel, selectedId: String?, onBack: () -> Unit) {
     var trail by remember { mutableStateOf(listOf<LatLng>()) }
     val playMarker = rememberMarkerState()
 
-    // Initial framing / jump to the item that was tapped in the list
+
     LaunchedEffect(pts) {
         if (pts.isEmpty()) return@LaunchedEffect
         val target = pts.find { it.id == selectedId }
@@ -66,7 +66,7 @@ fun MapScreen(vm: MainViewModel, selectedId: String?, onBack: () -> Unit) {
         }
     }
 
-    // Playback animation of the saved history
+
     LaunchedEffect(playing) {
         if (!playing) return@LaunchedEffect
         selected = null
@@ -108,7 +108,7 @@ fun MapScreen(vm: MainViewModel, selectedId: String?, onBack: () -> Unit) {
             }
         }
 
-        // Top bar
+
         Row(Modifier.statusBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).shadowCircle().clickable(onClick = onBack), Alignment.Center) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Navy) }
             Spacer(Modifier.width(10.dp))
@@ -117,7 +117,7 @@ fun MapScreen(vm: MainViewModel, selectedId: String?, onBack: () -> Unit) {
             }
         }
 
-        // Bottom: playback button + selected card
+
         Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 if (playing) Box(Modifier.clip(RoundedCornerShape(16.dp)).background(Color.White).padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -159,7 +159,7 @@ fun MapScreen(vm: MainViewModel, selectedId: String?, onBack: () -> Unit) {
 
 private fun Modifier.shadowCircle() = this.clip(CircleShape).background(Color.White)
 
-/** Custom marker info window (rendered from Compose). */
+
 @Composable
 private fun InfoWindow(e: LocationEntry, n: Int) {
     Column(Modifier.width(240.dp).clip(RoundedCornerShape(16.dp)).background(Color.White)) {

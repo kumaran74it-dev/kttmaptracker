@@ -9,7 +9,6 @@ import androidx.work.WorkerParameters
 import com.ktt.tracker.KttApp
 import java.util.concurrent.TimeUnit
 
-/** Runs every 15 minutes (WorkManager's minimum period) even when the app is closed. */
 class LocationWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
         LocationRecorder.record(applicationContext, (applicationContext as KttApp).repo)

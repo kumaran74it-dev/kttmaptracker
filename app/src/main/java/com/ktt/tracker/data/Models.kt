@@ -17,7 +17,7 @@ data class LocationEntry(
     val imageUrl: String,
 )
 
-/** Gmail-style session: every signed-in account stays in [accountIds]; [currentId] is the active one. */
+
 @Serializable
 data class Session(val currentId: String? = null, val accountIds: List<String> = emptyList())
 

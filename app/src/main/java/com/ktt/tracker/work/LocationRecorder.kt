@@ -23,7 +23,7 @@ object LocationRecorder {
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
-    /** Gets one location fix and stores it for the active user. Returns false if nothing was saved. */
+
     @SuppressLint("MissingPermission")
     suspend fun record(ctx: Context, repo: Repo): Boolean {
         if (!hasPermission(ctx)) return false

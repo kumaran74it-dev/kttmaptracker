@@ -20,7 +20,7 @@ internal fun makeUser(name: String, email: String, pw: String): User {
     return User(UUID.randomUUID().toString(), name.trim(), email.trim().lowercase(), salt, sha(salt, pw))
 }
 
-/** All local persistence lives in Jetpack DataStore (JSON blobs under three keys). */
+
 class Repo(context: Context) {
     private val ds = context.applicationContext.store
     private val json = Json { ignoreUnknownKeys = true }
@@ -85,7 +85,7 @@ class Repo(context: Context) {
         p[kSession] = enc((dec<Session>(p[kSession]) ?: Session()).activate(id))
     }
 
-    /** Removes the account from the device (Gmail "remove account"); falls back to another signed-in account. */
+
     suspend fun removeAccount(id: String) = ds.edit { p ->
         val s = dec<Session>(p[kSession]) ?: Session()
         val rest = s.accountIds - id

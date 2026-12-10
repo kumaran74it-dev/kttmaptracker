@@ -27,7 +27,7 @@ object SampleData {
 
     fun img(seed: String) = "https://picsum.photos/seed/$seed/480/300"
 
-    /** Two demo accounts (so the switch-user flow can be shown) with a saved 15-minute trail each. */
+
     fun build(): Pair<List<User>, List<LocationEntry>> {
         val a = makeUser("Kumar Demo", "demo@ktt.com", "demo123")
         val b = makeUser("Priya Lakshmi", "priya@ktt.com", "priya123")
